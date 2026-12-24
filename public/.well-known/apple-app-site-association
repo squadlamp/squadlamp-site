@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8V53VQQ65T.com.squadlamp.app"],
+        "components": [
+          {
+            "/": "/join",
+            "#": "?*",
+            "comment": "A shared game's link: https://squadlamp.com/join#..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join a game in SquadLamp</title>
+<link rel="stylesheet" href="/style.css"></head><body><main>
+<a class="brand" href="/">SquadLamp</a>
+<h1>Join a game</h1>
+<p class="tag">A coach is sharing a game with you. It opens in the SquadLamp app on your iPhone or iPad.</p>
+<p id="partial" hidden><strong>Part of this link is missing.</strong> Ask the coach to send it again.</p>
+<div id="whole">
+<p><button id="copy" class="button" type="button" hidden>Copy link</button></p>
+<ol>
+<li id="by-hand">Go back to the message, press and hold the link, and choose <strong>Copy</strong>.</li>
+<li>Open SquadLamp. On the home screen, open the menu and tap <strong>Join a game</strong>.</li>
+<li>Tap <strong>Paste</strong>, enter your name and tap <strong>Join</strong>. The coach then lets you in.</li>
+</ol>
+<p>Stay near the coach and keep Wi-Fi turned on. It doesn't need to be connected to a network.</p>
+</div>
+<h2>Don't have SquadLamp?</h2>
+<p><a href="https://apps.apple.com/app/id6823440364">Get it on the App Store</a> for iPhone and iPad, then open the coach's link again. An Android version will follow.</p>
+</main><footer><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="mailto:squadlampteam@gmail.com">Contact</a></footer>
+<script>
+// The game's part of the link, after the #, is never sent to this website.
+(function () {
+  var byId = function (id) { return document.getElementById(id); };
+  function show() {
+    var whole = /^#1(\.[A-Za-z0-9_-]+){3}$/.test(location.hash);
+    byId('partial').hidden = whole;
+    byId('whole').hidden = !whole;
+    var canCopy = whole && !!(navigator.clipboard && navigator.clipboard.writeText);
+    byId('copy').hidden = !canCopy;
+    byId('by-hand').hidden = canCopy;
+    byId('copy').textContent = 'Copy link';
+  }
+  byId('copy').addEventListener('click', function () {
+    navigator.clipboard.writeText('https://squadlamp.com/join' + location.hash).then(
+      function () { byId('copy').textContent = 'Copied'; },
+      function () { byId('copy').hidden = true; byId('by-hand').hidden = false; });
+  });
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script></body></html>
